@@ -17,7 +17,7 @@ const Block: React.FC<{w:number;h:number;color:string;style?:React.CSSProperties
   <div style={{width:w,height:h,background:color,boxShadow:shadow ?? "10px 10px 0 rgba(0,0,0,.22)",...style}}/>
 );
 
-const Character: React.FC<{kind:"resident"|"officer";x:number;y:number;action:"idle"|"knock"|"talk"|"explain";delay?:number}> = ({kind,x,y,action,delay=0}) => {
+const Character: React.FC<{kind:"resident"|"officer";x:number;y:number;action:"idle"|"walk"|"knock"|"talk"|"explain";delay?:number}> = ({kind,x,y,action,delay=0}) => {
   const f=useCurrentFrame(); const {fps}=useVideoConfig();
   const walk=spring({frame:f-delay,fps,config:{damping:12,stiffness:90}});
   const arm=action==="knock" ? Math.sin(f/3)*18-42 : action==="explain" || action==="talk" ? Math.sin(f/8)*17-18 : 8;
