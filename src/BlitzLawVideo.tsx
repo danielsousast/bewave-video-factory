@@ -269,19 +269,22 @@ export const BlitzLawVideo: React.FC = () => {
       <Backdrop/>
       <Header/>
       <TransitionSeries>
-        {scenes.map((scene, index) => (
-          <React.Fragment key={scene.kind}>
-            <TransitionSeries.Sequence durationInFrames={timings.sceneFrames[index]}>
+        {scenes.flatMap((scene, index) => {
+          const sequence = (
+            <TransitionSeries.Sequence key={scene.kind} durationInFrames={timings.sceneFrames[index]}>
               <SceneView scene={scene}/>
             </TransitionSeries.Sequence>
-            {index < scenes.length - 1 && (
-              <TransitionSeries.Transition
-                timing={linearTiming({durationInFrames: timings.transitionFrames})}
-                presentation={index === 0 ? slide({direction: "from-right"}) : wipe({direction: "from-left"})}
-              />
-            )}
-          </React.Fragment>
-        ))}
+          );
+          if (index === scenes.length - 1) return [sequence];
+          const transition = (
+            <TransitionSeries.Transition
+              key={`transition-${scene.kind}`}
+              timing={linearTiming({durationInFrames: timings.transitionFrames})}
+              presentation={index === 0 ? slide({direction: "from-right"}) : wipe({direction: "from-left"})}
+            />
+          );
+          return [sequence, transition];
+        })}
       </TransitionSeries>
       <Audio src={staticFile("audio/narration.wav")}/>
     </AbsoluteFill>
