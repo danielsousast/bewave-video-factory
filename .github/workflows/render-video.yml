@@ -51,13 +51,13 @@ jobs:
           KOKORO_SPEED: "0.96"
         run: python scripts/narrate.py
 
-      - name: Render animated video
-        run: npx remotion render src/index.ts BlitzLawVideo out/blitz-video.mp4
+      - name: Render voxel simulation
+        run: npx remotion render src/index.ts BlitzVoxelSimulation out/blitz-voxel-simulation.mp4
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: blitz-video
-          path: out/blitz-video.mp4
+          name: blitz-voxel-simulation
+          path: out/blitz-voxel-simulation.mp4
           if-no-files-found: error
           retention-days: 14
