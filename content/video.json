@@ -1,0 +1,25 @@
+{
+  "title": "PODE PUNIR PELO PASSADO?",
+  "subtitle": "O princípio da anterioridade penal",
+  "narration": "Imagine que uma conduta acontece hoje, mas só amanhã uma nova lei passa a considerá-la crime. O Estado pode punir o passado? Não. Pelo princípio da anterioridade, não existe crime sem lei anterior que o defina, nem pena sem prévia cominação legal. Uma lei penal mais grave não pode voltar no tempo para prejudicar o réu. Mas atenção à exceção que cai em prova: a lei penal posterior que beneficia o réu pode retroagir, inclusive depois do trânsito em julgado. Guarde esta regra: a lei mais benéfica retroage.",
+  "scenes": [
+    {
+      "eyebrow": "DIREITO PENAL • PRINCÍPIOS",
+      "headline": "PODE PUNIR PELO PASSADO?",
+      "support": "Uma lei criou o crime depois do fato. E agora?",
+      "kind": "hook"
+    },
+    {
+      "eyebrow": "REGRA GERAL",
+      "headline": "A LEI PRECISA VIR ANTES",
+      "support": "FATO ACONTECE → LEI PENAL POSTERIOR",
+      "kind": "timeline"
+    },
+    {
+      "eyebrow": "A EXCEÇÃO QUE CAI NA PROVA",
+      "headline": "LEI MAIS BENÉFICA: PODE RETROAGIR",
+      "support": "Constituição Federal, art. 5º, XL • Código Penal, art. 2º",
+      "kind": "answer"
+    }
+  ]
+}
