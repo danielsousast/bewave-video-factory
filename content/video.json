@@ -1,33 +1,15 @@
 {
-  "title": "PODE PUNIR PELO PASSADO?",
-  "subtitle": "O princípio da anterioridade penal",
+  "title": "A POLÍCIA PODE ENTRAR NA SUA CASA?",
+  "subtitle": "Simulação educativa — inviolabilidade domiciliar",
   "voice": "pm_alex",
   "narrationSegments": [
-    "Imagine esta situação: uma pessoa pratica uma conduta hoje. Mas, naquele momento, isso ainda não era crime. Amanhã, uma nova lei transforma essa conduta em crime. O Estado pode voltar no tempo e punir essa pessoa?",
-    "A resposta é não. A Constituição e o Código Penal exigem lei anterior definindo o crime. É o princípio da anterioridade. Primeiro vem a lei. Só depois o fato pode ser considerado crime. E uma lei posterior mais grave não pode prejudicar quem praticou o fato antes dela.",
-    "Mas existe uma exceção muito importante: se a lei nova for mais benéfica ao réu, ela pode retroagir. Até mesmo quando já existe condenação com trânsito em julgado. Guarde para a prova: lei penal mais grave não retroage; lei penal mais benéfica retroage."
+    "A polícia pode entrar na sua casa a qualquer hora? Imagine um policial chegando ao portão. O morador pergunta: precisa de autorização?",
+    "A regra é a inviolabilidade do domicílio. Mas a Constituição prevê exceções específicas para permitir a entrada sem consentimento.",
+    "Flagrante delito, desastre ou para prestar socorro: a qualquer hora. Por determinação judicial, somente durante o dia. Essa é a regra do artigo quinto, inciso onze."
   ],
   "scenes": [
-    {
-      "eyebrow": "DIREITO PENAL • PRINCÍPIOS",
-      "headline": "PODE PUNIR PELO PASSADO?",
-      "support": "A lei criou o crime depois do fato. E agora?",
-      "kind": "hook",
-      "accent": "cyan"
-    },
-    {
-      "eyebrow": "PRINCÍPIO DA ANTERIORIDADE",
-      "headline": "A LEI VEM ANTES DO FATO",
-      "support": "Não existe crime sem lei anterior que o defina.",
-      "kind": "timeline",
-      "accent": "red"
-    },
-    {
-      "eyebrow": "A EXCEÇÃO QUE CAI NA PROVA",
-      "headline": "LEI MAIS BENÉFICA RETROAGE",
-      "support": "CF, art. 5º, XL • Código Penal, art. 2º",
-      "kind": "answer",
-      "accent": "cyan"
-    }
+    {"eyebrow":"GANCHO","headline":"A POLÍCIA PODE ENTRAR?","support":"Uma situação e uma regra constitucional.","kind":"hook","accent":"cyan"},
+    {"eyebrow":"O DILEMA","headline":"A CASA É INVIOLÁVEL","support":"Mas existem exceções previstas na Constituição.","kind":"timeline","accent":"red"},
+    {"eyebrow":"A RESPOSTA","headline":"QUANDO A ENTRADA É PERMITIDA?","support":"CF, art. 5º, XI.","kind":"answer","accent":"cyan"}
   ]
 }
