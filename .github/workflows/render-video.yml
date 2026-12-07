@@ -16,7 +16,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,43 +31,30 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg
+      - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak-ng
 
       - name: Install Node dependencies
         run: npm install
 
-      - name: Install Piper TTS
-        run: python -m pip install --upgrade pip piper-tts
+      - name: Install Kokoro TTS
+        run: python -m pip install --upgrade pip kokoro soundfile numpy
 
-      - name: Download Brazilian Portuguese voice
-        run: |
-          mkdir -p models
-          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
-          curl -fL "$BASE/pt_BR-faber-medium.onnx" -o models/pt_BR-faber-medium.onnx
-          curl -fL "$BASE/pt_BR-faber-medium.onnx.json" -o models/pt_BR-faber-medium.onnx.json
-
-      - name: Generate narration
+      - name: Generate natural Brazilian Portuguese narration
         env:
-          PIPER_MODEL: models/pt_BR-faber-medium.onnx
+          KOKORO_VOICE: pm_alex
+          KOKORO_SPEED: "0.96"
         run: python scripts/narrate.py
 
-      - name: Render silent video
-        run: npx remotion render src/index.ts BlitzLawVideo out/video-silent.mp4
-
-      - name: Merge narration
-        run: |
-          mkdir -p out
-          ffmpeg -y -i out/video-silent.mp4 -i public/audio/narration.wav \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
-            -shortest out/blitz-anterioridade.mp4
+      - name: Render animated video
+        run: npx remotion render src/index.ts BlitzLawVideo out/blitz-video.mp4
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: blitz-anterioridade
-          path: out/blitz-anterioridade.mp4
+          name: blitz-video
+          path: out/blitz-video.mp4
           if-no-files-found: error
           retention-days: 14

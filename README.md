@@ -1,52 +1,45 @@
 # Bewave Video Factory
 
-Automated educational video production for Blitz using Remotion, React, Piper TTS and GitHub Actions.
+Automated educational video production for Blitz using Remotion and Kokoro TTS.
 
-## What is included
+## What's improved in v0.2
 
-- Vertical 9:16 motion-graphics composition built with Remotion.
-- Editable script and scene copy in `content/video.json`.
-- Brazilian Portuguese narration generated locally with Piper TTS.
-- FFmpeg audio/video merge.
-- GitHub Actions workflow that uploads the MP4 as an artifact.
+- Kokoro-82M replaces the robotic Piper voice with a neural Brazilian Portuguese voice (default: `pm_alex`).
+- Narration is generated per scene, so each visual section follows its own speech duration.
+- The video timeline is calculated from the generated audio timing data.
+- Animated word-by-word titles, timeline drawing, staggered infographic cards, visual emphasis and scene transitions.
+- Vertical 9:16 output at 1080 × 1920.
 
-## First video: anterioridade penal
+## Render
 
-The first composition explains:
-- No crime or penalty without a prior law (Federal Constitution, art. 5º, XXXIX; Penal Code, art. 1º).
-- A later, harsher criminal law does not apply retroactively.
-- A later, more favorable criminal law may retroact (Federal Constitution, art. 5º, XL; Penal Code, art. 2º).
+1. Open **Actions → Render Blitz video → Run workflow**.
+2. Wait for the render to finish.
+3. Download the `blitz-video` artifact.
 
-## Run in GitHub
+The workflow installs Kokoro, generates the Portuguese narration, renders the Remotion composition and uploads the MP4.
 
-1. Open the repository's **Actions** tab.
-2. Select **Render Blitz video**.
-3. Click **Run workflow** on the `main` branch.
-4. When the run finishes, download the `blitz-anterioridade` artifact.
+## Voice options
 
-The workflow installs Node.js, Python, FFmpeg and Piper, downloads the configured Brazilian Portuguese voice model, generates narration, renders the Remotion composition and merges the audio.
+The default voice is `pm_alex` (Brazilian Portuguese male). You can test other native Brazilian Portuguese voices by changing `KOKORO_VOICE` in the workflow to `pm_santa` or `pf_dora`. Kokoro lists these voices for pt-BR. See the upstream [voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md).
+
+## Edit the video
+
+Edit `content/video.json`:
+- `narrationSegments`: one narration text per scene.
+- `scenes`: the matching infographic scene copy and type.
+
+Keep the number and order of narration segments aligned with the scenes. The TTS script writes `public/audio/narration.wav` and `public/audio/timings.json`; do not edit those generated files manually.
 
 ## Run locally
 
-Requirements: Node.js 20+, Python 3.11+, FFmpeg and a Brazilian Portuguese Piper voice model (.onnx plus its matching .onnx.json file).
+Requirements: Node.js 20+, Python 3.11+, FFmpeg and espeak-ng.
 
 ```bash
 npm install
-python -m pip install piper-tts
-mkdir -p models public/audio out
-PIPER_MODEL=models/pt_BR-faber-medium.onnx python scripts/narrate.py
-npx remotion render src/index.ts BlitzLawVideo out/video-silent.mp4
-ffmpeg -y -i out/video-silent.mp4 -i public/audio/narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest out/blitz-anterioridade.mp4
+python -m pip install kokoro soundfile numpy
+# Install espeak-ng using your OS package manager.
+python scripts/narrate.py
+npx remotion render src/index.ts BlitzLawVideo out/blitz-video.mp4
 ```
 
-## Project structure
-
-- `src/BlitzLawVideo.tsx`: animated video composition.
-- `src/Root.tsx` and `src/index.ts`: Remotion entry points.
-- `content/video.json`: editable scenes and narration.
-- `scripts/narrate.py`: Piper speech generation.
-- `.github/workflows/render-video.yml`: automated rendering pipeline.
-
-## Voice model and costs
-
-The workflow downloads the Faber medium Brazilian Portuguese voice from the Piper voice collection at build time; model files are not committed to this repository. Review the voice model card/license before publishing. The pipeline avoids paid video-generation APIs, but GitHub Actions usage is still subject to GitHub's current limits and policies.
+Kokoro model and dependencies are downloaded at runtime. The pipeline avoids paid video-generation APIs; GitHub Actions usage is still subject to GitHub's current limits and policies.

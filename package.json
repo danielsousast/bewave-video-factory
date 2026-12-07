@@ -1,14 +1,15 @@
 {
   "name": "bewave-video-factory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts BlitzLawVideo out/video-silent.mp4"
+    "render": "remotion render src/index.ts BlitzLawVideo out/blitz-video.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
+    "@remotion/transitions": "4.0.549",
     "remotion": "4.0.549",
     "react": "19.1.0",
     "react-dom": "19.1.0"

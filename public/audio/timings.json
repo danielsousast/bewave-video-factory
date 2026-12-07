@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "transitionFrames": 20,
+  "sceneFrames": [480, 540, 480],
+  "durationInFrames": 1460,
+  "voice": "pm_alex",
+  "audioDurationSeconds": 0
+}
