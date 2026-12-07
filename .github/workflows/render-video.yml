@@ -16,7 +16,10 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    concurrency:
+      group: blitz-video-render
+      cancel-in-progress: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
