@@ -1,0 +1,74 @@
+name: Render Blitz video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "content/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/render-video.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Install Piper TTS
+        run: python -m pip install --upgrade pip piper-tts
+
+      - name: Download Brazilian Portuguese voice
+        run: |
+          mkdir -p models
+          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
+          curl -fL "$BASE/pt_BR-faber-medium.onnx" -o models/pt_BR-faber-medium.onnx
+          curl -fL "$BASE/pt_BR-faber-medium.onnx.json" -o models/pt_BR-faber-medium.onnx.json
+
+      - name: Generate narration
+        env:
+          PIPER_MODEL: models/pt_BR-faber-medium.onnx
+        run: python scripts/narrate.py
+
+      - name: Render silent video
+        run: npx remotion render src/index.ts BlitzLawVideo out/video-silent.mp4
+
+      - name: Merge narration
+        run: |
+          mkdir -p out
+          ffmpeg -y -i out/video-silent.mp4 -i public/audio/narration.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+            -shortest out/blitz-anterioridade.mp4
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blitz-anterioridade
+          path: out/blitz-anterioridade.mp4
+          if-no-files-found: error
+          retention-days: 14
